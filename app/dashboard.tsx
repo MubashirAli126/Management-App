@@ -299,6 +299,13 @@ export default function DashboardScreen() {
             buckets={dailyBuckets.buckets}
             weekPoints={weekSeries.points}
             monthPoints={monthSeries.points}
+            loading={
+              range === 'Day'
+                ? dailyBuckets.loading
+                : range === 'Week'
+                  ? weekSeries.loading
+                  : monthSeries.loading
+            }
           />
 
           {/* Monthly Balance (Redeem vs Recharge) */}

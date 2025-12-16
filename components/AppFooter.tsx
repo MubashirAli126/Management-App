@@ -6,10 +6,10 @@ import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 
 const navItems = [
-  { label: 'Dashboard', icon: 'home-outline', route: '/(tabs)' },
+  { label: 'Dashboard', icon: 'apps', route: '/(tabs)' },
   { label: 'Activity', icon: 'list-outline', route: '/(tabs)/activity' },
-  { label: 'Status', icon: 'stats-chart-outline', route: '/(tabs)/status' },
-  { label: 'Bot', icon: 'chatbubbles-outline', route: '/(tabs)/bot' },
+  { label: 'Status', icon: 'refresh-circle-outline', route: '/(tabs)/status' },
+  // { label: 'Bot', icon: 'chatbubbles-outline', route: '/(tabs)/bot' },
 ];
 
 export function AppFooter() {
@@ -49,7 +49,7 @@ const styles = StyleSheet.create({
   },
   container: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
+    justifyContent: 'space-evenly',
     alignItems: 'center',
     paddingVertical: 12,
     paddingHorizontal: 24,

@@ -3,7 +3,7 @@ import { DailyBucket } from '@/hooks/useDailyRechargeRedeemBuckets';
 import { MonthSeriesPoint } from '@/hooks/useMonthRechargeRedeemSeries';
 import { WeekSeriesPoint } from '@/hooks/useWeekRechargeRedeemSeries';
 import React, { useMemo, useState } from 'react';
-import { ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { BarChart, LineChart } from 'react-native-gifted-charts';
 
 type RangeOption = 'Day' | 'Week' | 'Month';
@@ -15,6 +15,7 @@ interface EntTimeChartProps {
   buckets?: DailyBucket[]; // hourly (Day)
   weekPoints?: WeekSeriesPoint[]; // daily (Week)
   monthPoints?: MonthSeriesPoint[]; // 4-week series (Month)
+  loading?: boolean; // loading state for the current range
 }
 
 export default function EntTimeChart({
@@ -24,6 +25,7 @@ export default function EntTimeChart({
   buckets,
   weekPoints,
   monthPoints,
+  loading = false,
 }: EntTimeChartProps) {
   const allEnts = useMemo(() => {
     const base = [...ents];
@@ -199,7 +201,12 @@ export default function EntTimeChart({
         </TouchableOpacity>
       </View>
 
-      {range === 'Day' ? (
+      {loading ? (
+        <View style={styles.loadingContainer}>
+          <ActivityIndicator size="large" color="#2563eb" />
+          <ThemedText style={styles.loadingText}>Loading chart data...</ThemedText>
+        </View>
+      ) : range === 'Day' ? (
         lineDataRecharge.length > 0 && lineDataRedeem.length > 0 && (
           <View style={styles.chartWrapper}>
             <ScrollView horizontal showsHorizontalScrollIndicator={false}>
@@ -348,6 +355,18 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     color: '#475569',
     marginLeft: 4,
+  },
+  loadingContainer: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 60,
+    paddingHorizontal: 20,
+  },
+  loadingText: {
+    marginTop: 12,
+    fontSize: 14,
+    color: '#64748b',
+    fontWeight: '500',
   },
 });
 
